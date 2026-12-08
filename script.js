@@ -4,11 +4,12 @@
   'use strict';
 
   /* ---- Formspree ----
-     Create a form at https://formspree.io ("New Form"), then paste its ID
-     below to replace YOUR_FORM_ID. The endpoint has the shape
-     https://formspree.io/f/<id>. Until a real ID is set, submitting the
-     form falls back to opening a mailto to admin@swiftbutter.com. */
-  var FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+     The real form ID (xjyrkazg) is configured below; the endpoint has the
+     shape https://formspree.io/f/<id>. If the form is ever recreated at
+     https://formspree.io, paste the new ID into FORMSPREE_ENDPOINT.
+     Until a real ID is set, submitting the form falls back to opening
+     a mailto to admin@swiftbutter.com. */
+  var FORMSPREE_ENDPOINT = 'https://formspree.io/f/xjyrkazg';
   var FORMSPREE_CONFIGURED = FORMSPREE_ENDPOINT.indexOf('YOUR_FORM_ID') === -1;
 
   /* ---- Bilingual toggle ---- */

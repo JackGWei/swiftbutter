@@ -307,12 +307,12 @@
           </ul>
         </div>
         <!--
-          Contact form setup (Formspree):
-          1. Create a free account at https://formspree.io
-          2. Click "New Form" and set the receiving email (admin@swiftbutter.com)
-          3. Copy the form ID from the endpoint it gives you (e.g. https://formspree.io/f/abcdwxyz -> "abcdwxyz")
-          4. Paste that ID into FORMSPREE_ENDPOINT at the top of script.js
-          Until then the form falls back to opening a mailto to admin@swiftbutter.com.
+          Contact form (Formspree): the real endpoint
+          https://formspree.io/f/xjyrkazg is configured in FORMSPREE_ENDPOINT
+          at the top of script.js. If the form is ever recreated at
+          https://formspree.io, paste the new form ID into that constant.
+          If the POST fails, the form falls back to opening a mailto
+          to admin@swiftbutter.com.
         -->
         <form class="contact-form" id="contactForm" novalidate>
           <div class="form-row">
