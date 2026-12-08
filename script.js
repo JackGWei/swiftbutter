@@ -12,17 +12,33 @@
     if (saved === 'en' || saved === 'zh') lang = saved;
   } catch (e) { /* localStorage unavailable; default EN */ }
 
-  function applyLang(lang) {
+  function applyLang(l) {
     var els = document.querySelectorAll('[data-en][data-zh]');
     for (var i = 0; i < els.length; i++) {
-      els[i].textContent = lang === 'zh' ? els[i].getAttribute('data-zh') : els[i].getAttribute('data-en');
+      els[i].textContent = l === 'zh' ? els[i].getAttribute('data-zh') : els[i].getAttribute('data-en');
     }
-    document.documentElement.lang = lang === 'zh' ? 'zh' : 'en';
+    document.documentElement.lang = l === 'zh' ? 'zh' : 'en';
+
+    /* Lang button: langActive = current language, langCurrent = target (what you switch TO) */
+    var active = document.getElementById('langActive');
     var current = document.getElementById('langCurrent');
-    if (current) current.textContent = lang === 'zh' ? 'EN' : '中文';
+    if (active) active.textContent = l === 'zh' ? '中文' : 'EN';
+    if (current) current.textContent = l === 'zh' ? 'EN' : '中文';
+
     var toggle = document.getElementById('langToggle');
     if (toggle) {
-      toggle.setAttribute('aria-label', lang === 'zh' ? '切换语言' : 'Switch language / 切换语言');
+      toggle.setAttribute('aria-label', l === 'zh' ? '切换至英文' : 'Switch to Chinese / 切换至中文');
+    }
+
+    /* navToggle aria-label translation */
+    var navToggle = document.getElementById('navToggle');
+    if (navToggle) {
+      var open = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-label',
+        open
+          ? (l === 'zh' ? '关闭菜单' : 'Close menu')
+          : (l === 'zh' ? '打开菜单' : 'Open menu')
+      );
     }
   }
 
@@ -40,16 +56,34 @@
   /* ---- Mobile hamburger nav ---- */
   var navToggle = document.getElementById('navToggle');
   var siteNav = document.getElementById('siteNav');
+
+  function closeNav() {
+    siteNav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', lang === 'zh' ? '打开菜单' : 'Open menu');
+  }
+
   if (navToggle && siteNav) {
     navToggle.addEventListener('click', function () {
       var open = siteNav.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      navToggle.setAttribute('aria-label',
+        open
+          ? (lang === 'zh' ? '关闭菜单' : 'Close menu')
+          : (lang === 'zh' ? '打开菜单' : 'Open menu')
+      );
     });
+
+    /* Close on nav link click */
     siteNav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        siteNav.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
+      if (e.target.tagName === 'A') { closeNav(); }
+    });
+
+    /* Close on Escape */
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.keyCode === 27) && siteNav.classList.contains('open')) {
+        closeNav();
+        navToggle.focus();
       }
     });
   }

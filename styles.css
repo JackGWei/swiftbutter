@@ -555,6 +555,25 @@ textarea:focus-visible {
   .why-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
+/* Scroll margin for sticky header (height ~64px) */
+section[id] { scroll-margin-top: 70px; }
+
+/* Footer disabled social links */
+.footer-social-soon {
+  color: #ccc;
+  cursor: default;
+  opacity: 0.65;
+}
+
+/* Lang button active label */
+.lang-active {
+  font-weight: 400;
+  opacity: 0.75;
+}
+.lang-current {
+  font-weight: 800;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -4,24 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SwiftButter — AI Websites for Australian Local Businesses</title>
-  <meta name="description" content="SwiftButter builds AI-powered websites for Australian local businesses. Restaurants, clinics, mechanics, tradies and beauty. Delivered in 3–5 days with online booking, ordering mini-apps and AI chatbots. Bilingual EN/中文 support.">
+  <meta name="description" content="SwiftButter builds AI-powered websites for Australian local businesses — restaurants, clinics, tradies and beauty. 3–5 day delivery, bilingual EN/中文 support.">
   <link rel="canonical" href="https://swiftbutter.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://swiftbutter.com/">
   <meta property="og:title" content="SwiftButter — AI Websites for Australian Local Businesses">
   <meta property="og:description" content="Fast, affordable AI-built websites for local Aussie businesses. 3–5 day delivery. Bilingual EN/中文 support.">
-  <meta property="og:image" content="https://swiftbutter.com/dog.svg">
+  <meta property="og:image" content="https://swiftbutter.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="SwiftButter">
   <meta property="og:locale" content="en_AU">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="SwiftButter — AI Websites for Australian Local Businesses">
   <meta name="twitter:description" content="Fast, affordable AI-built websites for local Aussie businesses. 3–5 day delivery. Bilingual EN/中文 support.">
-  <meta name="twitter:image" content="https://swiftbutter.com/dog.svg">
+  <meta name="twitter:image" content="https://swiftbutter.com/og-image.png">
   <meta name="theme-color" content="#FFD700">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B6%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="alternate" hreflang="zh" href="https://swiftbutter.com/">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -50,10 +51,10 @@
       </a>
 
       <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language / 切换语言">
-        <span aria-hidden="true">EN</span> / <span class="lang-current" id="langCurrent">中文</span>
+        <span class="lang-active" id="langActive" aria-hidden="true">EN</span> / <span class="lang-current" id="langCurrent">中文</span>
       </button>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" data-en-open="Open menu" data-zh-open="打开菜单" data-en-close="Close menu" data-zh-close="关闭菜单" aria-label="Open menu">
         <span class="nav-toggle-bar" aria-hidden="true"></span>
         <span class="nav-toggle-bar" aria-hidden="true"></span>
         <span class="nav-toggle-bar" aria-hidden="true"></span>
@@ -347,9 +348,9 @@
         <p><a href="mailto:admin@swiftbutter.com">admin@swiftbutter.com</a></p>
         <p><a href="tel:+61430599896">+61 430 599 896</a></p>
         <ul class="footer-social" aria-label="Social media (coming soon)">
-          <li><a href="#" data-en="Facebook (soon)" data-zh="Facebook（即将开通）">Facebook (soon)</a></li>
-          <li><a href="#" data-en="Instagram (soon)" data-zh="Instagram（即将开通）">Instagram (soon)</a></li>
-          <li><a href="#" data-en="WeChat (soon)" data-zh="微信（即将开通）">WeChat (soon)</a></li>
+          <li><span class="footer-social-soon" aria-disabled="true" role="link" data-en="Facebook (soon)" data-zh="Facebook（即将开通）">Facebook (soon)</span></li>
+          <li><span class="footer-social-soon" aria-disabled="true" role="link" data-en="Instagram (soon)" data-zh="Instagram（即将开通）">Instagram (soon)</span></li>
+          <li><span class="footer-social-soon" aria-disabled="true" role="link" data-en="WeChat (soon)" data-zh="微信（即将开通）">WeChat (soon)</span></li>
         </ul>
       </div>
     </div>
