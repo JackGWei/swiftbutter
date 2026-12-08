@@ -61,16 +61,9 @@ After the first deployment:
 
 ## Contact form
 
-The contact form posts to **Formspree** (JSON API) and, if the POST fails, falls back to opening a `mailto:admin@swiftbutter.com` with the same composed body — so the form never dead-ends.
+The contact form posts to **Formspree** (JSON API) at the real endpoint `https://formspree.io/f/xjyrkazg` (form ID `xjyrkazg`, receiving email `admin@swiftbutter.com`). If the POST fails, it falls back to opening a `mailto:admin@swiftbutter.com` with the same composed body — so the form never dead-ends.
 
-To activate Formspree:
-
-1. Create a free account at [formspree.io](https://formspree.io).
-2. Click **New Form** and set its receiving email to `admin@swiftbutter.com`.
-3. Copy the form ID from the endpoint it shows you (e.g. `https://formspree.io/f/abcdwxyz` → `abcdwxyz`).
-4. Open `script.js` and replace `YOUR_FORM_ID` in the `FORMSPREE_ENDPOINT` constant at the top with that ID.
-
-That is the only place the ID lives. Until a real ID is set, submitting the form skips the POST and goes straight to the mailto fallback, so the site stays usable out of the box.
+The ID lives in exactly one place: the `FORMSPREE_ENDPOINT` constant at the top of `script.js`. If the form is ever recreated at [formspree.io](https://formspree.io) ("New Form", receiving email `admin@swiftbutter.com`), copy the new form ID from the endpoint it shows you (e.g. `https://formspree.io/f/abcdwxyz` → `abcdwxyz`) and replace `xjyrkazg` in that constant. Until a real ID is set, submitting the form skips the POST and goes straight to the mailto fallback, so the site stays usable out of the box.
 
 ## Owner contact
 
