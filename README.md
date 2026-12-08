@@ -8,7 +8,7 @@ Static marketing site for [swiftbutter.com](https://swiftbutter.com) — an AI w
 |------|---------|
 | `index.html` | Full single-page site (HTML, inline SVG dog logo, all sections) |
 | `styles.css` | Responsive styles — yellow #FFD700, white, dark grey |
-| `script.js` | EN/中文 language toggle, mobile nav, contact form → mailto |
+| `script.js` | EN/中文 language toggle, mobile nav, contact form → Formspree (mailto fallback) |
 | `dog.svg` | OG image / standalone logo (yellow on yellow background) |
 | `robots.txt` | Crawl policy + sitemap reference |
 | `sitemap.xml` | Single-URL XML sitemap |
@@ -58,6 +58,19 @@ After the first deployment:
 1. In your Pages project, go to **Custom domains** and click **Set up a custom domain**.
 2. Enter `swiftbutter.com`.
 3. Follow the DNS instructions (add a CNAME record pointing to your Pages subdomain, or use Cloudflare's nameservers if the domain is already in Cloudflare DNS).
+
+## Contact form
+
+The contact form posts to **Formspree** (JSON API) and, if the POST fails, falls back to opening a `mailto:admin@swiftbutter.com` with the same composed body — so the form never dead-ends.
+
+To activate Formspree:
+
+1. Create a free account at [formspree.io](https://formspree.io).
+2. Click **New Form** and set its receiving email to `admin@swiftbutter.com`.
+3. Copy the form ID from the endpoint it shows you (e.g. `https://formspree.io/f/abcdwxyz` → `abcdwxyz`).
+4. Open `script.js` and replace `YOUR_FORM_ID` in the `FORMSPREE_ENDPOINT` constant at the top with that ID.
+
+That is the only place the ID lives. Until a real ID is set, submitting the form skips the POST and goes straight to the mailto fallback, so the site stays usable out of the box.
 
 ## Owner contact
 

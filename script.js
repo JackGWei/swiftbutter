@@ -1,7 +1,15 @@
-/* SwiftButter script: language toggle, mobile nav, contact form -> mailto */
+/* SwiftButter script: language toggle, mobile nav, contact form -> Formspree (mailto fallback) */
 
 (function () {
   'use strict';
+
+  /* ---- Formspree ----
+     Create a form at https://formspree.io ("New Form"), then paste its ID
+     below to replace YOUR_FORM_ID. The endpoint has the shape
+     https://formspree.io/f/<id>. Until a real ID is set, submitting the
+     form falls back to opening a mailto to admin@swiftbutter.com. */
+  var FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+  var FORMSPREE_CONFIGURED = FORMSPREE_ENDPOINT.indexOf('YOUR_FORM_ID') === -1;
 
   /* ---- Bilingual toggle ---- */
   var STORAGE_KEY = 'swiftbutter-lang';
@@ -88,7 +96,7 @@
     });
   }
 
-  /* ---- Contact form -> mailto ---- */
+  /* ---- Contact form: Formspree POST, mailto fallback ---- */
   var form = document.getElementById('contactForm');
   var note = document.getElementById('formNote');
   if (form && note) {
@@ -98,6 +106,7 @@
       var name = form.elements['name'].value.trim();
       var business = form.elements['business'].value.trim();
       var email = form.elements['email'].value.trim();
+      var phone = form.elements['phone'] ? form.elements['phone'].value.trim() : '';
       var message = form.elements['message'].value.trim();
 
       var invalid = [];
@@ -118,11 +127,53 @@
         (lang === 'zh' ? '姓名: ' : 'Name: ') + name + '\n' +
         (lang === 'zh' ? '商家: ' : 'Business: ') + business + '\n' +
         (lang === 'zh' ? '邮箱: ' : 'Email: ') + email + '\n' +
+        (phone ? (lang === 'zh' ? '电话: ' : 'Phone: ') + phone + '\n' : '') +
         (lang === 'zh' ? '需求: ' : 'What they need: ') + '\n' + (message || '—');
 
-      var mailto = 'mailto:admin@swiftbutter.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      note.textContent = lang === 'zh' ? '正在打开您的邮件应用……' : 'Opening your email app…';
-      window.location.href = mailto;
+      /* Fallback: open a mailto with the same composed body (also used while the Formspree ID is not set). */
+      function mailtoFallback() {
+        var mailto = 'mailto:admin@swiftbutter.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        note.textContent = lang === 'zh'
+          ? '无法在线发送，正在打开您的邮件应用……'
+          : 'Could not send online, opening your email app…';
+        window.location.href = mailto;
+      }
+
+      if (!FORMSPREE_CONFIGURED) {
+        mailtoFallback();
+        return;
+      }
+
+      var payload = {
+        name: name,
+        business: business,
+        email: email,
+        message: message || '—',
+        _subject: subject
+      };
+      if (phone) payload.phone = phone;
+
+      note.textContent = lang === 'zh' ? '正在发送……' : 'Sending…';
+
+      fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (res.ok) {
+          note.textContent = lang === 'zh'
+            ? '已发送！我们会尽快回复您。'
+            : 'Sent! We will get back to you shortly.';
+          form.reset();
+        } else {
+          mailtoFallback();
+        }
+      }).catch(function () {
+        mailtoFallback();
+      });
     });
   }
 })();

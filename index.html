@@ -306,6 +306,14 @@
             <li>🧑‍💼 <span data-en="Owner: Jack Wei" data-zh="负责人：Jack Wei">Owner: Jack Wei</span></li>
           </ul>
         </div>
+        <!--
+          Contact form setup (Formspree):
+          1. Create a free account at https://formspree.io
+          2. Click "New Form" and set the receiving email (admin@swiftbutter.com)
+          3. Copy the form ID from the endpoint it gives you (e.g. https://formspree.io/f/abcdwxyz -> "abcdwxyz")
+          4. Paste that ID into FORMSPREE_ENDPOINT at the top of script.js
+          Until then the form falls back to opening a mailto to admin@swiftbutter.com.
+        -->
         <form class="contact-form" id="contactForm" novalidate>
           <div class="form-row">
             <label for="cf-name" data-en="Your name" data-zh="您的姓名">Your name</label>
@@ -318,6 +326,10 @@
           <div class="form-row">
             <label for="cf-email" data-en="Your email" data-zh="您的邮箱">Your email</label>
             <input type="email" id="cf-email" name="email" required autocomplete="email">
+          </div>
+          <div class="form-row">
+            <label for="cf-phone" data-en="Your phone (optional)" data-zh="您的电话（选填）">Your phone (optional)</label>
+            <input type="tel" id="cf-phone" name="phone" autocomplete="tel">
           </div>
           <div class="form-row">
             <label for="cf-message" data-en="What do you need?" data-zh="您需要什么？">What do you need?</label>
